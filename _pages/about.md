@@ -37,11 +37,18 @@ Previously, I received a B.S. in computer science and engineering department fro
       {% for author in post.authors %}{% if author contains "Nayeong Kim" %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
     </p>
     <p style="margin: 0 0 4px; font-size: 0.88em; opacity: 0.75;">
-      {{ post.venue }}{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}
+      {% if post.venue_abbr %}
+        <em>{{ post.venue }} (<strong>{{ post.venue_abbr }}</strong>){% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}</em>
+      {% else %}
+        {{ post.venue }}{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}
+      {% endif %}
     </p>
-    {% if post.paperurl or post.codeurl or post.projecturl %}
+    {% if post.workshop %}
+    <p style="margin: 0 0 4px; font-size: 0.88em; opacity: 0.75;">{{ post.workshop }}</p>
+    {% endif %}
+    {% if post.paperurl or post.arxivurl or post.codeurl or post.projecturl %}
     <p style="margin: 0; font-size: 0.85em;">
-      [ {% if post.paperurl %}<a href="{{ post.paperurl }}">Paper</a>{% endif %}{% if post.codeurl %} / <a href="{{ post.codeurl }}">Code</a>{% endif %}{% if post.projecturl %} / <a href="{{ post.projecturl }}">Project</a>{% endif %} ]
+      [ {% if post.paperurl %}<a href="{{ post.paperurl }}">Paper</a>{% endif %}{% if post.arxivurl %}{% if post.paperurl %} / {% endif %}<a href="{{ post.arxivurl }}">arXiv</a>{% endif %}{% if post.codeurl %} / <a href="{{ post.codeurl }}">Code</a>{% endif %}{% if post.projecturl %} / <a href="{{ post.projecturl }}">Project</a>{% endif %} ]
     </p>
     {% endif %}
   </div>
