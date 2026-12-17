@@ -1,0 +1,1 @@
+{{ post.venue }}{% if post.venue_abbr %} (<strong>{{ post.venue_abbr }}</strong>){% endif %}{% if post.venue_workshop %} {{ post.venue_workshop }}{% endif %}{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}
